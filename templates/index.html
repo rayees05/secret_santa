@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secret Santa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">A little mystery, a lot of joy</p>
+          <h1>Secret Santa</h1>
+          <p class="hero-copy">Join the group, share your wishlist, and discover who you are gifting.</p>
+        </div>
+        <div class="gift-mark" aria-hidden="true">🎁</div>
+      </header>
+
+      <section id="auth-view" class="panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="login" role="tab">Sign in</button>
+          <button class="tab" data-mode="register" role="tab">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label id="display-name-field" hidden>
+            Display name
+            <input name="display_name" maxlength="60" autocomplete="name">
+          </label>
+          <label>
+            Username
+            <input name="username" required minlength="3" maxlength="30" autocomplete="username">
+          </label>
+          <label>
+            Password
+            <input name="password" required minlength="6" type="password" autocomplete="current-password">
+          </label>
+          <button class="primary" type="submit">Sign in</button>
+          <p id="auth-message" class="message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="dashboard" hidden>
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h2 id="welcome-name"></h2>
+          </div>
+          <button id="logout-button" class="ghost">Sign out</button>
+        </div>
+
+        <div class="grid">
+          <section class="panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Your ideas</p>
+                <h3>My wishlist</h3>
+              </div>
+              <span id="wishlist-count" class="badge">0 items</span>
+            </div>
+            <form id="wishlist-form" class="inline-form">
+              <input name="text" maxlength="240" required placeholder="Add a gift idea...">
+              <button class="primary" type="submit">Add</button>
+            </form>
+            <ul id="wishlist-items" class="item-list"></ul>
+          </section>
+
+          <section class="panel">
+            <p class="eyebrow">The big reveal</p>
+            <h3>Your Secret Santa</h3>
+            <div id="draw-status" class="draw-status">
+              <p>The organizer will start the random draw once everyone has joined.</p>
+            </div>
+            <button id="draw-button" class="primary" hidden>Start random draw</button>
+            <div id="assignment" class="assignment" hidden></div>
+          </section>
+        </div>
+
+        <section class="panel participant-panel">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">The group</p>
+              <h3>Participants</h3>
+            </div>
+            <span id="participant-count" class="badge">0 people</span>
+          </div>
+          <ul id="participant-list" class="participant-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: secret-santa
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_SANTA_SECRET
+        generateValue: true
+      - key: SECRET_SANTA_ORGANIZER_USERNAME
+        value: organizer
+      - key: SECRET_SANTA_DB
+        value: /var/data/secret_santa.sqlite3
+    disk:
+      name: secret-santa-data
+      mountPath: /var/data
+      sizeGB: 1
